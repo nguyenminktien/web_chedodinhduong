@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ Chuyên Gia Tư Vấn Chế Độ Dinh Dưỡng</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --primary: #1b7a5a;
+      --primary-hover: #145f46;
+      --primary-soft: #e6f4ee;
+      --text: #18221d;
+      --muted: #5c6d64;
+      --border: #dce5e0;
+      --warn-bg: #fff6e5;
+      --warn-border: #f3c677;
+      --warn-text: #7a4b00;
+      --danger-soft: #fdecec;
+      --danger-text: #9b1c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(16, 40, 28, 0.05);
+    }
+
+    .progress-wrap {
+      margin-bottom: 24px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e5ece8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .question-title {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .question-hint {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 14px;
+    }
+
+    label.field-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fff;
+    }
+
+    .option-card:hover {
+      border-color: var(--primary);
+      background: #fafdfb;
+    }
+
+    .option-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-card input {
+      margin-top: 3px;
+      accent-color: var(--primary);
+    }
+
+    .option-strong {
+      font-weight: 600;
+      display: block;
+    }
+
+    .option-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .error-msg {
+      color: var(--danger-text);
+      background: var(--danger-soft);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      margin-left: auto;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e9efec;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #dbe4df;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .metric-box {
+      background: var(--primary-soft);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .section-block {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-block h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .rec-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .rec-list li {
+      background: #f8faf9;
+      border-left: 3px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.94rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-prefer {
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .chip-avoid {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .warning-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-top: 10px;
+    }
+
+    .disclaimer {
+      margin-top: 20px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Hệ Chuyên Gia Tư Vấn Dinh Dưỡng</h1>
+      <p>Trả lời 8 câu hỏi ngắn để hệ suy diễn tiến đề xuất năng lượng, macro và thực phẩm phù hợp</p>
+    </header>
+
+    <div class="card" id="quiz-card">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="step-text">Câu hỏi 1 / 8</span>
+          <span id="percent-text">13%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="question-container"></div>
+      <div class="error-msg" id="error-msg"></div>
+
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="btn-prev" onclick="prevStep()">Quay lại</button>
+        <button type="button" class="btn-primary" id="btn-next" onclick="nextStep()">Tiếp tục</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="result-card">
+      <h2 id="result-header">Kết Quả Tư Vấn Từ Hệ Chuyên Gia</h2>
+      <p id="result-subtitle" class="question-hint"></p>
+
+      <div class="metrics-grid" id="metrics-grid"></div>
+
+      <div class="section-block">
+        <h3>Kết Luận & Khuyến Nghị (Forward Chaining)</h3>
+        <ul class="rec-list" id="rec-list"></ul>
+      </div>
+
+      <div class="section-block">
+        <h3>Thực Phẩm Nên Ưu Tiên</h3>
+        <div class="chips" id="prefer-chips"></div>
+      </div>
+
+      <div class="section-block">
+        <h3>Thực Phẩm Nên Hạn Chế / Tránh</h3>
+        <div class="chips" id="avoid-chips"></div>
+      </div>
+
+      <div class="section-block hidden" id="warnings-section">
+        <h3>Cảnh Báo Theo Tình Trạng Sức Khỏe</h3>
+        <div id="warnings-container"></div>
+      </div>
+
+      <p class="disclaimer">
+        *Lưu ý: Hệ chuyên gia chỉ cung cấp thông tin tham khảo dinh dưỡng cơ bản, không thay thế tư vấn của bác sĩ hoặc chuyên gia y tế.
+      </p>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" onclick="restartQuiz()">Tư vấn lại từ đầu</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_STEPS = 8;
+    let currentStep = 1;
+
+    const state = {
+      name: "",
+      age: "",
+      gender: "",
+      weight_kg: "",
+      height_cm: "",
+      activity_level: "",
+      goal: "",
+      conditions: []
+    };
+
+    // --- BỘ SUY DIỄN HỆ CHUYÊN GIA (FORWARD CHAINING) ---
+    class NutritionExpertSystem {
+      constructor() {
+        this.rules = [
+          {
+            name: "BMI_Classification",
+            priority: 100,
+            condition: (ctx) => ctx.bmi > 0,
+            action: (ctx) => this.ruleBMI(ctx)
+          },
+          {
+            name: "Calorie_Target",
+            priority: 90,
+            condition: (ctx) => ctx.bmr > 0,
+            action: (ctx) => this.ruleCalories(ctx)
+          },
+          {
+            name: "Macro_Distribution",
+            priority: 80,
+            condition: (ctx) => ctx.targetCalories > 0,
+            action: (ctx) => this.ruleMacros(ctx)
+          },
+          {
+            name: "Condition_Diabetes",
+            priority: 70,
+            condition: (ctx) => ctx.profile.conditions.includes("diabetes"),
+            action: (ctx) => this.ruleDiabetes(ctx)
+          },
+          {
+            name: "Condition_Hypertension",
+            priority: 70,
+            condition: (ctx) => ctx.profile.conditions.includes("hypertension"),
+            action: (ctx) => this.ruleHypertension(ctx)
+          },
+          {
+            name: "Condition_Lactose",
+            priority: 70,
+            condition: (ctx) => ctx.profile.conditions.includes("lactose_intolerant"),
+            action: (ctx) => this.ruleLactose(ctx)
+          }
+        ].sort((a, b) => b.priority - a.priority);
+      }
+
+      calcBMI(weight, heightCm) {
+        const h = heightCm / 100;
+        return Math.round((weight / (h * h)) * 10) / 10;
+      }
+
+      calcBMR(profile) {
+        const base = 10 * profile.weight_kg + 6.25 * profile.height_cm - 5 * profile.age;
+        const bmr = profile.gender === "male" ? base + 5 : base - 161;
+        return Math.round(bmr * 10) / 10;
+      }
+
+      activityMultiplier(level) {
+        const map = {
+          sedentary: 1.2,
+          light: 1.375,
+          moderate: 1.55,
+          active: 1.725
+        };
+        return map[level] || 1.2;
+      }
+
+      ruleBMI(ctx) {
+        const bmi = ctx.bmi;
+        let status = "";
+        let note = "";
+        if (bmi < 18.5) {
+          status = "Thiếu cân";
+          note = "Cần tăng cường thực phẩm giàu năng lượng lành mạnh và đạm.";
+        } else if (bmi < 23.0) {
+          status = "Bình thường (chuẩn châu Á)";
+          note = "Duy trì cân bằng dinh dưỡng và thói quen vận động hiện tại.";
+        } else if (bmi < 25.0) {
+          status = "Thừa cân";
+          note = "Nên kiểm soát khẩu phần tinh bột tinh chế và tăng rau xanh.";
+        } else {
+          status = "Béo phì";
+          note = "Cần thâm hụt calo hợp lý kết hợp vận động đều đặn và tham khảo ý kiến y tế.";
+        }
+        ctx.bmiStatus = status;
+        ctx.recommendations.push(`[BMI ${bmi} - ${status}] ${note}`);
+      }
+
+      ruleCalories(ctx) {
+        const p = ctx.profile;
+        ctx.tdee = Math.round(ctx.bmr * this.activityMultiplier(p.activity_level));
+        let note = "";
+        if (p.goal === "lose_weight") {
+          const minCal = p.gender === "male" ? 1500 : 1200;
+          ctx.targetCalories = Math.max(minCal, ctx.tdee - 500);
+          note = "Thâm hụt khoảng 500 kcal/ngày để giảm cân an toàn (~0.4-0.5 kg/tuần).";
+        } else if (p.goal === "gain_muscle") {
+          ctx.targetCalories = ctx.tdee + 300;
+          note = "Tăng khoảng 300 kcal/ngày kết hợp tập kháng lực để hỗ trợ tăng cơ.";
+        } else {
+          ctx.targetCalories = ctx.tdee;
+          note = "Giữ mức năng lượng tương đương TDEE để duy trì cân nặng.";
+        }
+        ctx.recommendations.push(
+          `[Năng lượng] TDEE: ${ctx.tdee} kcal/ngày -> Mục tiêu: ${ctx.targetCalories} kcal/ngày. ${note}`
+        );
+      }
+
+      ruleMacros(ctx) {
+        const goal = ctx.profile.goal;
+        const cal = ctx.targetCalories;
+        let pRatio = 0.25, fRatio = 0.25, cRatio = 0.50;
+        if (goal === "gain_muscle") {
+          pRatio = 0.30; fRatio = 0.25; cRatio = 0.45;
+        } else if (goal === "lose_weight") {
+          pRatio = 0.35; fRatio = 0.25; cRatio = 0.40;
+        }
+
+        ctx.macros = {
+          protein_g: Math.round((cal * pRatio) / 4),
+          carb_g: Math.round((cal * cRatio) / 4),
+          fat_g: Math.round((cal * fRatio) / 9),
+          pPct: Math.round(pRatio * 100),
+          cPct: Math.round(cRatio * 100),
+          fPct: Math.round(fRatio * 100)
+        };
+
+        ctx.recommendations.push(
+          `[Macro] Đạm: ${ctx.macros.protein_g}g (${ctx.macros.pPct}%) | Tinh bột: ${ctx.macros.carb_g}g (${ctx.macros.cPct}%) | Chất béo: ${ctx.macros.fat_g}g (${ctx.macros.fPct}%)`
+        );
+      }
+
+      ruleDiabetes(ctx) {
+        ctx.avoidFoods.push("Đường tinh luyện", "Nước ngọt có ga", "Bánh kẹo ngọt", "Gạo trắng ăn quá nhiều");
+        ctx.preferFoods.push("Ngũ cốc nguyên cám", "Rau lá xanh đậm", "Đậu đỗ", "Cá béo");
+        ctx.warnings.push("Đái tháo đường: Ưu tiên thực phẩm chỉ số đường huyết thấp, chia nhỏ bữa và theo dõi đường huyết.");
+      }
+
+      ruleHypertension(ctx) {
+        ctx.avoidFoods.push("Món kho mặn", "Đồ hộp chế biến sẵn", "Dưa muối", "Nước chấm mặn");
+        ctx.preferFoods.push("Chuối", "Rau bina", "Khoai lang", "Trái cây ít muối");
+        ctx.warnings.push("Tăng huyết áp: Giảm muối/natri, tăng thực phẩm giàu kali.");
+      }
+
+      ruleLactose(ctx) {
+        ctx.avoidFoods.push("Sữa tươi thường", "Kem", "Phô mai tươi nhiều lactose");
+        ctx.preferFoods.push("Sữa hạt không đường (đậu nành, hạnh nhân)", "Sữa không lactose");
+        ctx.warnings.push("Bất dung nạp lactose: Tránh sữa bò thông thường để hạn chế đầy hơi, khó tiêu.");
+      }
+
+      evaluate(profile) {
+        const ctx = {
+          profile,
+          bmi: this.calcBMI(profile.weight_kg, profile.height_cm),
+          bmr: this.calcBMR(profile),
+          tdee: 0,
+          targetCalories: 0,
+          bmiStatus: "",
+          macros: {},
+          recommendations: [],
+          preferFoods: ["Rau xanh", "Trái cây tươi", "Ức gà/cá/trứng/đậu phụ", "Dầu ô liu/dầu thực vật"],
+          avoidFoods: ["Đồ chiên rán nhiều dầu mỡ", "Thức ăn nhanh", "Đồ uống có cồn"],
+          warnings: []
+        };
+
+        for (const rule of this.rules) {
+          if (rule.condition(ctx)) {
+            rule.action(ctx);
+          }
+        }
+
+        ctx.preferFoods = [...new Set(ctx.preferFoods)];
+        ctx.avoidFoods = [...new Set(ctx.avoidFoods)];
+        return ctx;
+      }
+    }
+
+    // --- ĐIỀU KHIỂN GIAO DIỆN HỎI ĐÁP ---
+    function renderStep() {
+      const container = document.getElementById("question-container");
+      const errorEl = document.getElementById("error-msg");
+      errorEl.style.display = "none";
+
+      document.getElementById("step-text").textContent = `Câu hỏi ${currentStep} / ${TOTAL_STEPS}`;
+      const pct = Math.round((currentStep / TOTAL_STEPS) * 100);
+      document.getElementById("percent-text").textContent = `${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      document.getElementById("btn-prev").style.visibility = currentStep === 1 ? "hidden" : "visible";
+      document.getElementById("btn-next").textContent = currentStep === TOTAL_STEPS ? "Xem tư vấn" : "Tiếp tục";
+
+      if (currentStep === 1) {
+        container.innerHTML = `
+          <h2 class="question-title">Tên của bạn là gì?</h2>
+          <p class="question-hint">Dùng để cá nhân hóa báo cáo dinh dưỡng của bạn.</p>
+          <div class="field-group">
+            <label class="field-label" for="input-name">Họ và tên</label>
+            <input id="input-name" type="text" placeholder="Ví dụ: Minh Anh" value="${escapeHtml(state.name)}" />
+          </div>
+        `;
+      } else if (currentStep === 2) {
+        container.innerHTML = `
+          <h2 class="question-title">Bạn bao nhiêu tuổi?</h2>
+          <p class="question-hint">Độ tuổi ảnh hưởng trực tiếp đến tốc độ chuyển hóa cơ bản (BMR).</p>
+          <div class="field-group">
+            <label class="field-label" for="input-age">Tuổi (10 - 110)</label>
+            <input id="input-age" type="number" min="10" max="110" placeholder="Ví dụ: 29" value="${escapeHtml(state.age)}" />
+          </div>
+        `;
+      } else if (currentStep === 3) {
+        container.innerHTML = `
+          <h2 class="question-title">Giới tính sinh học của bạn là gì?</h2>
+          <p class="question-hint">Công thức Mifflin-St Jeor sử dụng hệ số giới tính để ước tính BMR.</p>
+          <div class="options-grid">
+            ${renderRadioCard("gender", "male", "Nam", "Hệ số nam giới (+5)", state.gender === "male")}
+            ${renderRadioCard("gender", "female", "Nữ", "Hệ số nữ giới (-161)", state.gender === "female")}
+          </div>
+        `;
+      } else if (currentStep === 4) {
+        container.innerHTML = `
+          <h2 class="question-title">Cân nặng hiện tại của bạn (kg)?</h2>
+          <p class="question-hint">Nhập cân nặng tính bằng kilôgam.</p>
+          <div class="field-group">
+            <label class="field-label" for="input-weight">Cân nặng (25 - 250 kg)</label>
+            <input id="input-weight" type="number" step="0.1" min="25" max="250" placeholder="Ví dụ: 64" value="${escapeHtml(state.weight_kg)}" />
+          </div>
+        `;
+      } else if (currentStep === 5) {
+        container.innerHTML = `
+          <h2 class="question-title">Chiều cao của bạn (cm)?</h2>
+          <p class="question-hint">Nhập chiều cao tính bằng xentimét.</p>
+          <div class="field-group">
+            <label class="field-label" for="input-height">Chiều cao (100 - 230 cm)</label>
+            <input id="input-height" type="number" step="0.1" min="100" max="230" placeholder="Ví dụ: 160" value="${escapeHtml(state.height_cm)}" />
+          </div>
+        `;
+      } else if (currentStep === 6) {
+        container.innerHTML = `
+          <h2 class="question-title">Mức độ vận động hằng ngày của bạn?</h2>
+          <p class="question-hint">Hệ số vận động giúp quy đổi BMR sang tổng năng lượng tiêu thụ (TDEE).</p>
+          <div class="options-grid">
+            ${renderRadioCard("activity", "sedentary", "Ít vận động", "Làm văn phòng, ít tập luyện (x1.2)", state.activity_level === "sedentary")}
+            ${renderRadioCard("activity", "light", "Vận động nhẹ", "Tập nhẹ 1-3 ngày/tuần (x1.375)", state.activity_level === "light")}
+            ${renderRadioCard("activity", "moderate", "Vận động vừa", "Tập vừa 3-5 ngày/tuần (x1.55)", state.activity_level === "moderate")}
+            ${renderRadioCard("activity", "active", "Vận động nhiều", "Tập nặng 6-7 ngày/tuần (x1.725)", state.activity_level === "active")}
+          </div>
+        `;
+      } else if (currentStep === 7) {
+        container.innerHTML = `
+          <h2 class="question-title">Mục tiêu dinh dưỡng chính của bạn?</h2>
+          <p class="question-hint">Quyết định mức điều chỉnh calo và tỷ lệ đạm/tinh bột/chất béo.</p>
+          <div class="options-grid">
+            ${renderRadioCard("goal", "lose_weight", "Giảm cân", "Thâm hụt ~500 kcal/ngày, tăng đạm", state.goal === "lose_weight")}
+            ${renderRadioCard("goal", "maintain", "Giữ cân", "Duy trì mức calo cân bằng TDEE", state.goal === "maintain")}
+            ${renderRadioCard("goal", "gain_muscle", "Tăng cơ", "Tăng ~300 kcal/ngày kèm tập kháng lực", state.goal === "gain_muscle")}
+          </div>
+        `;
+      } else if (currentStep === 8) {
+        container.innerHTML = `
+          <h2 class="question-title">Bạn có tình trạng sức khỏe nào sau đây không?</h2>
+          <p class="question-hint">Có thể chọn nhiều mục hoặc bỏ qua nếu không có.</p>
+          <div class="options-grid">
+            ${renderCheckboxCard("diabetes", "Đái tháo đường", "Kiểm soát đường huyết, tinh bột", state.conditions.includes("diabetes"))}
+            ${renderCheckboxCard("hypertension", "Tăng huyết áp", "Giảm natri/muối, tăng kali", state.conditions.includes("hypertension"))}
+            ${renderCheckboxCard("lactose_intolerant", "Bất dung nạp lactose", "Hạn chế sữa bò thông thường", state.conditions.includes("lactose_intolerant"))}
+          </div>
+        `;
+      }
+
+      bindOptionCardClicks();
+    }
+
+    function renderRadioCard(groupName, value, title, sub, checked) {
+      return `
+        <label class="option-card ${checked ? "selected" : ""}">
+          <input type="radio" name="${groupName}" value="${value}" ${checked ? "checked" : ""} />
+          <div>
+            <span class="option-strong">${title}</span>
+            <span class="option-sub">${sub}</span>
+          </div>
+        </label>
+      `;
+    }
+
+    function renderCheckboxCard(value, title, sub, checked) {
+      return `
+        <label class="option-card ${checked ? "selected" : ""}">
+          <input type="checkbox" name="conditions" value="${value}" ${checked ? "checked" : ""} />
+          <div>
+            <span class="option-strong">${title}</span>
+            <span class="option-sub">${sub}</span>
+          </div>
+        </label>
+      `;
+    }
+
+    function bindOptionCardClicks() {
+      document.querySelectorAll(".option-card").forEach((card) => {
+        const input = card.querySelector("input");
+        input.addEventListener("change", () => {
+          if (input.type === "radio") {
+            document.querySelectorAll(`input[name="${input.name}"]`).forEach((r) => {
+              r.closest(".option-card").classList.remove("selected");
+            });
+            card.classList.add("selected");
+          } else {
+            card.classList.toggle("selected", input.checked);
+          }
+        });
+      });
+    }
+
+    function validateAndSaveStep() {
+      const errorEl = document.getElementById("error-msg");
+      errorEl.style.display = "none";
+
+      if (currentStep === 1) {
+        const val = document.getElementById("input-name").value.trim();
+        if (!val) return showError("Vui lòng nhập tên của bạn.");
+        state.name = val;
+      } else if (currentStep === 2) {
+        const val = Number(document.getElementById("input-age").value);
+        if (!Number.isInteger(val) || val < 10 || val > 110) {
+          return showError("Vui lòng nhập tuổi hợp lệ từ 10 đến 110.");
+        }
+        state.age = val;
+      } else if (currentStep === 3) {
+        const checked = document.querySelector('input[name="gender"]:checked');
+        if (!checked) return showError("Vui lòng chọn giới tính sinh học.");
+        state.gender = checked.value;
+      } else if (currentStep === 4) {
+        const val = Number(document.getElementById("input-weight").value);
+        if (Number.isNaN(val) || val < 25 || val > 250) {
+          return showError("Vui lòng nhập cân nặng từ 25 đến 250 kg.");
+        }
+        state.weight_kg = val;
+      } else if (currentStep === 5) {
+        const val = Number(document.getElementById("input-height").value);
+        if (Number.isNaN(val) || val < 100 || val > 230) {
+          return showError("Vui lòng nhập chiều cao từ 100 đến 230 cm.");
+        }
+        state.height_cm = val;
+      } else if (currentStep === 6) {
+        const checked = document.querySelector('input[name="activity"]:checked');
+        if (!checked) return showError("Vui lòng chọn mức độ vận động.");
+        state.activity_level = checked.value;
+      } else if (currentStep === 7) {
+        const checked = document.querySelector('input[name="goal"]:checked');
+        if (!checked) return showError("Vui lòng chọn mục tiêu dinh dưỡng.");
+        state.goal = checked.value;
+      } else if (currentStep === 8) {
+        state.conditions = Array.from(document.querySelectorAll('input[name="conditions"]:checked')).map((c) => c.value);
+      }
+
+      return true;
+    }
+
+    function showError(msg) {
+      const errorEl = document.getElementById("error-msg");
+      errorEl.textContent = msg;
+      errorEl.style.display = "block";
+      return false;
+    }
+
+    function nextStep() {
+      if (!validateAndSaveStep()) return;
+      if (currentStep < TOTAL_STEPS) {
+        currentStep += 1;
+        renderStep();
+      } else {
+        showResult();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep -= 1;
+        renderStep();
+      }
+    }
+
+    function showResult() {
+      const expert = new NutritionExpertSystem();
+      const ctx = expert.evaluate(state);
+
+      document.getElementById("quiz-card").classList.add("hidden");
+      document.getElementById("result-card").classList.remove("hidden");
+
+      const genderLabel = state.gender === "male" ? "Nam" : "Nữ";
+      document.getElementById("result-header").textContent = `Tư Vấn Dinh Dưỡng Cho ${state.name}`;
+      document.getElementById("result-subtitle").textContent =
+        `${genderLabel}, ${state.age} tuổi • ${state.weight_kg} kg • ${state.height_cm} cm`;
+
+      document.getElementById("metrics-grid").innerHTML = `
+        <div class="metric-box">
+          <div class="metric-label">BMI</div>
+          <div class="metric-value">${ctx.bmi}</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">BMR</div>
+          <div class="metric-value">${ctx.bmr} kcal</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">TDEE</div>
+          <div class="metric-value">${ctx.tdee} kcal</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Mục tiêu</div>
+          <div class="metric-value">${ctx.targetCalories} kcal</div>
+        </div>
+      `;
+
+      document.getElementById("rec-list").innerHTML = ctx.recommendations
+        .map((r) => `<li>${escapeHtml(r)}</li>`)
+        .join("");
+
+      document.getElementById("prefer-chips").innerHTML = ctx.preferFoods
+        .map((f) => `<span class="chip-prefer">${escapeHtml(f)}</span>`)
+        .join("");
+
+      document.getElementById("avoid-chips").innerHTML = ctx.avoidFoods
+        .map((f) => `<span class="chip-avoid">${escapeHtml(f)}</span>`)
+        .join("");
+
+      const warnSection = document.getElementById("warnings-section");
+      const warnContainer = document.getElementById("warnings-container");
+      if (ctx.warnings.length > 0) {
+        warnSection.classList.remove("hidden");
+        warnContainer.innerHTML = ctx.warnings
+          .map((w) => `<div class="warning-box">${escapeHtml(w)}</div>`)
+          .join("");
+      } else {
+        warnSection.classList.add("hidden");
+        warnContainer.innerHTML = "";
+      }
+    }
+
+    function restartQuiz() {
+      currentStep = 1;
+      state.name = "";
+      state.age = "";
+      state.gender = "";
+      state.weight_kg = "";
+      state.height_cm = "";
+      state.activity_level = "";
+      state.goal = "";
+      state.conditions = [];
+
+      document.getElementById("result-card").classList.add("hidden");
+      document.getElementById("quiz-card").classList.remove("hidden");
+      renderStep();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>
